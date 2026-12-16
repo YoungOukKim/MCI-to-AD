@@ -82,7 +82,7 @@ MCI-to-AD/
 ├── assets/                              # repository cover images
 ├── environment/
 │   └── packages.R                       # R package manifest
-├── figures/                             # assembled manuscript figure outputs
+├── figures/                             # published figures (Fig1-Fig5, FigS7)
 └── output/                              # script-generated tables/figures (created on run)
 ```
 
