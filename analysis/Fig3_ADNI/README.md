@@ -110,3 +110,13 @@ install.packages(c("tidyverse","survival","lubridate","ggplot2"))
 > *Neurology*. doi:10.1212/WNL.0b013e3181cb3e25
 
 All analyses use `set.seed(42)` in R v4.3.2.
+
+---
+
+## Proof-stage revision (December 2026)
+
+At the proof stage the axis text, axis titles and panel captions were enlarged
+so that every label is at least 7 pt at the printed two-column width (180 mm).
+The caption wrap width was reduced from 46 to 34 characters so that no caption
+line is truncated, which makes the figure proportionally taller. Correlation
+coefficients, p values, sample sizes and caption wording are unchanged.
