@@ -12,6 +12,7 @@ Analysis code and openly shareable data for the study of a reproducible **astroc
 ## Authors
 
 **YoungOuk Kim**†*, **WooMyung Heo**†, **Se Jin Park**†, YoungChul Kim, Ye Eun Cho, Ye-Won Lee, JungYeon Kim
+for the Alzheimer's Disease Neuroimaging Initiative
 
 † Co-first authors
 * Corresponding author: YoungOuk Kim — yo.kim@bioxp.biz (BioXP Research Institute)
@@ -26,7 +27,7 @@ Alzheimer's disease shows prolonged prodromal stability before accelerating decl
 
 > **Published** in *Alzheimer's Research & Therapy* — https://link.springer.com/article/10.1186/s13195-026-02290-3
 >
-> DOI: [10.1186/s13195-026-02290-3](https://doi.org/10.1186/s13195-026-02290-3). Accepted 13 December 2026.
+> Open access. Published 16 December 2026. DOI: [10.1186/s13195-026-02290-3](https://doi.org/10.1186/s13195-026-02290-3)
 >
 > An earlier version remains on Research Square as a preprint — https://doi.org/10.21203/rs.3.rs-9499795 (not peer reviewed).
 
@@ -180,9 +181,10 @@ Each `analysis/` subfolder has its own README describing inputs, outputs, and ru
 If you use this code or data, please cite:
 
 ```
-Kim Y, Heo W, Park SJ, et al. (2026).
+Kim Y, Heo W, Park SJ, Kim Y, Cho YE, Lee Y-W, Kim J;
+for the Alzheimer's Disease Neuroimaging Initiative.
 A biphasic astrocytic PTGDS trajectory marks a metabolic vulnerability stage in prodromal Alzheimer's disease.
-Alzheimers Res Ther. https://doi.org/10.1186/s13195-026-02290-3
+Alzheimers Res Ther. 2026. https://doi.org/10.1186/s13195-026-02290-3
 ```
 
 ---
