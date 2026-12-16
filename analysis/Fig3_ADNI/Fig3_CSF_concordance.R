@@ -56,11 +56,12 @@ lab <- function(a,b){ r<-cor(a,b); n<-length(a); p<-2*pt(-abs(r*sqrt((n-2)/(1-r^
   sprintf("r = %+.2f, p = %.1g (n=%d)", r,p,n) }
 th <- theme_classic(base_size=18)+theme(
   plot.title=element_text(face="bold",hjust=0.5,size=17),
-  plot.caption=element_text(hjust=0.5,size=11,lineheight=1.15,color="grey20"),
+  plot.caption=element_text(hjust=0.5,size=18,lineheight=1.15,color="grey20"),
   plot.caption.position="plot",
-  axis.title=element_text(size=18,color="black"),
-  axis.text=element_text(size=15,color="black"),
-  axis.ticks=element_line(color="black",linewidth=0.7))
+  axis.title=element_text(size=19,color="black"),
+  axis.text=element_text(size=18,color="black"),
+  axis.ticks=element_line(color="black",linewidth=0.7),
+  plot.margin=margin(5.5,16,5.5,5.5))
 
 ## ---- A. NEFL (positive control) ---------------------------------------------
 ## NOTE: breakpoint NOT sharply localizable (bootstrap 95% CI ~MMSE 21-29);
@@ -68,27 +69,27 @@ th <- theme_classic(base_size=18)+theme(
 rN <- cor(tmt$NEFL_P07196_z, tmt$MMSE)
 pA <- ggplot(tmt,aes(MMSE,NEFL_P07196_z))+geom_point(alpha=.13,size=.8,color="#D55E00")+
   geom_smooth(method="lm",color="#D55E00",fill="#D55E00",alpha=.15)+scale_x_reverse()+
-  labs(title="CSF NEFL (positive control)",y="NEFL (z, batch-adj)",
-       caption=str_wrap("NEFL vs cognition (positive control). TMT r = -0.35, p < 1e-30; strong monotonic rise; breakpoint not sharply localized (bootstrap CI ~MMSE 21-29).", width=46))+th
-## ---- B. LCN2 weak replicated concordance ------------------------------------
-## Fallback below = PREVIOUSLY-COMPUTED replicated value, shown only when the restricted
+  labs(title=str_wrap("CSF NEFL (positive control)",width=30),y="NEFL (z, batch-adj)",
+       caption=str_wrap("NEFL vs cognition (positive control). TMT r = -0.35, p < 1e-30; strong monotonic rise; breakpoint not sharply localized (CI ~MMSE 21-29).", width=34))+th
+## ---- B. LCN2 weak supportive concordance ------------------------------------
+## Fallback below = PREVIOUSLY-COMPUTED supportive value, shown only when the restricted
 ## SomaScan file is absent; when present, soma_r is recomputed live (above).
-slab <- if(soma_ok) sprintf("SomaScan: r = %+.2f (replicated)",soma_r) else "SomaScan: r = -0.10, p = 0.013 (replicated)"
+slab <- if(soma_ok) sprintf("SomaScan: r = %+.2f (supportive only)",soma_r) else "SomaScan: r = -0.10, p = 0.013 (supportive only)"
 pB <- ggplot(tmt,aes(MMSE,LCN2_P80188_z))+geom_point(alpha=.13,size=1.1,color="#CC79A7")+
   geom_smooth(method="lm",color="#CC79A7",fill="#CC79A7",alpha=.15)+scale_x_reverse()+
-  labs(title="CSF LCN2 weakly tracks decline",y="LCN2 (z, batch-adj)",
-       caption=str_wrap(sprintf("CSF LCN2 vs cognition. TMT %s; %s.",lab(tmt$LCN2_P80188_z,tmt$MMSE),slab), width=46))+th
+  labs(title=str_wrap("CSF LCN2 weakly tracks decline",width=30),y="LCN2 (z, batch-adj)",
+       caption=str_wrap(sprintf("CSF LCN2 vs cognition. TMT %s; %s.",lab(tmt$LCN2_P80188_z,tmt$MMSE),slab), width=34))+th
 ## ---- C. PTGDS tissue-restricted ---------------------------------------------
 pC <- ggplot(tmt,aes(MMSE,PTGDS_P41222_z))+geom_point(alpha=.13,size=1.1,color="#0072B2")+
   geom_smooth(method="lm",color="#0072B2",fill="#0072B2",alpha=.15)+scale_x_reverse()+
-  labs(title="Upstream PTGDS tissue-restricted",y="PTGDS (z, batch-adj)",
-       caption=str_wrap(sprintf("CSF PTGDS vs cognition. TMT %s (n.s.); biphasic signal confined to tissue (cf. Fig.1).",lab(tmt$PTGDS_P41222_z,tmt$MMSE)), width=46))+th
+  labs(title=str_wrap("Upstream PTGDS tissue-restricted",width=30),y="PTGDS (z, batch-adj)",
+       caption=str_wrap(sprintf("CSF PTGDS vs cognition. TMT %s (n.s.); biphasic signal confined to tissue (cf. Fig.1).",lab(tmt$PTGDS_P41222_z,tmt$MMSE)), width=34))+th
 
 ## big bold A/B/C tags via patchwork; descriptive stats now sit BELOW each panel
 fig <- (pA|pB|pC) + plot_annotation(tag_levels="A") &
   theme(plot.tag=element_text(size=30,face="bold"))
-ggsave(file.path(OUT_DIR,"Fig3_CSF_concordance.png"),fig,width=15.5,height=6.4,dpi=300,bg="white")
-ggsave(file.path(OUT_DIR,"Fig3_CSF_concordance.tif"),fig,width=15.5,height=6.4,dpi=300,bg="white",compression="lzw")
+ggsave(file.path(OUT_DIR,"Fig3_CSF_concordance.png"),fig,width=15.5,height=7.6,dpi=300,bg="white")
+ggsave(file.path(OUT_DIR,"Fig3_CSF_concordance.tif"),fig,width=15.5,height=7.6,dpi=300,bg="white",compression="lzw")
 cat(sprintf("NEFL r=%.3f | LCN2 TMT r=%.3f%s\n",rN,cor(tmt$LCN2_P80188_z,tmt$MMSE),
             if(soma_ok) sprintf(" Soma r=%.3f",soma_r) else ""))
 ## To re-render: Rscript analysis/Fig3_ADNI/Fig3_CSF_concordance.R

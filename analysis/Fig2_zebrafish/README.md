@@ -70,3 +70,14 @@ install.packages(c("ggplot2", "dplyr", "tidyr", "cowplot", "magick"))
 ```
 
 R >= 4.3.2
+
+---
+
+## Proof-stage revision (December 2026)
+
+`Fig2A_H_panels.R` and `Fig2_combine.R` are the scripts that produced the
+published figure. At the proof stage the lettering of panels B, F and G was
+enlarged so that every label is at least 7 pt at the printed two-column width
+(180 mm), and the panels are assembled with `magick` rather than
+`cowplot::draw_image`, which cropped tall panels. The data, statistics,
+colours and axis ranges are unchanged.

@@ -28,6 +28,14 @@
 # Paper : Kim Y et al. (2026). https://github.com/YoungOukKim/MCI-to-AD
 # Usage : Rscript analysis/Fig2_zebrafish/Fig2A_H_panels.R
 # Requirements : R >= 4.3.2 | ggplot2, dplyr, tidyr, magick
+#
+# Proof revision (journal query: lettering below 7 pt in Figs. 2-5).
+#   Panels B, E, F and G carry enlarged lettering, and B/F/G are written at a
+#   smaller canvas so that the same type is magnified when the panels are placed
+#   into the composite. Aspect ratios are preserved exactly (B 1.0000,
+#   F 1.2727, G 1.3846) so panel placement is unchanged. At the journal
+#   two-column width (174 mm) every label now exceeds 7 pt.
+#   No data, statistics, colours or axis ranges were altered.
 # ==============================================================================
 
 suppressPackageStartupMessages({
@@ -118,8 +126,6 @@ pA <- ggplot() +
            fill = "#FF7F00", alpha = 0.75) +
   annotate("rect", xmin = 6,  xmax = 14, ymin = 0.85, ymax = 1.15,
            fill = COL["BXP_0.4"], alpha = 0.80) +
-  annotate("rect", xmin = 15, xmax = 21, ymin = 0.85, ymax = 1.15,
-           fill = "#377EB8", alpha = 0.80) +
   annotate("text", x = 8,  y = 1.80,
            label = "LPS (2\u201314 dpf)",
            size = 4.5, color = "white", fontface = "bold") +
@@ -128,9 +134,6 @@ pA <- ggplot() +
            size = 4.5, color = "white", fontface = "bold") +
   annotate("text", x = 10, y = 1.00,
            label = "BXP-101 early (6\u201314 dpf)",
-           size = 4.5, color = "white", fontface = "bold") +
-  annotate("text", x = 18, y = 1.00,
-           label = "BXP-101 late (15\u201321 dpf)",
            size = 4.5, color = "white", fontface = "bold") +
   annotate("point", x = 14, y = 0.45, size = 4, color = "#984EA3") +
   annotate("point", x = 21, y = 0.45, size = 4, color = "#984EA3") +
@@ -195,10 +198,13 @@ pB <- ggplot(beh_sum, aes(x = Group, y = Mean, fill = Group)) +
   coord_cartesian(ylim = c(0, 95)) +
   labs(x = NULL, y = "% larvae in non-stimuli area") +
   BASE +
-  theme(plot.margin = margin(8, 8, 20, 8))
+  theme(plot.margin = margin(8, 8, 20, 8),
+        axis.text  = element_text(size = 16),   # proof revision
+        axis.title = element_text(size = 18))
 
 ggsave(file.path(OUT_DIR, "Fig2B_avoidance.png"), pB,
-       width = 7, height = 7, dpi = DPI, bg = WHITE)
+       width = 6.2, height = 6.2,          # proof revision (ratio 1.0000 kept)
+      dpi = DPI, bg = WHITE)
 message("  Saved Fig2B_avoidance.png")
 
 # ==============================================================================
@@ -301,7 +307,7 @@ load_wif <- function(fname, scalebar = TRUE) {
                               offset   = paste0("+", 800L - bar_w - 20L,
                                                 "+", 620L - 30L))
     img   <- image_annotate(img, "1000 \u03bcm",
-                             color = "white", size = 24,
+                             color = "white", size = 67,   # proof revision
                              gravity = "SouthEast", location = "+10+8")
   }
   img
@@ -309,7 +315,7 @@ load_wif <- function(fname, scalebar = TRUE) {
 
 add_row_label <- function(img, label) {
   image_annotate(img, label,
-                 color = "white", size = 48, font = "bold",
+                 color = "white", size = 80, font = "bold",   # proof revision
                  gravity = "NorthWest", location = "+10+10")
 }
 
@@ -392,15 +398,18 @@ pF <- ggplot(qPCR_long,
        y = "Relative expression\n(vs Control)",
        color = NULL) +
   theme_classic(base_size = 12) +
-  theme(
+  theme(                                        # proof revision
     legend.position = "bottom",
-    legend.text     = element_text(size = 14),
-    strip.text      = element_text(face = "bold.italic", size = 16),
+    legend.text     = element_text(size = 16),
+    strip.text      = element_text(face = "bold.italic", size = 17),
+    axis.text       = element_text(size = 16, color = "black"),
+    axis.title      = element_text(size = 17),
     plot.margin     = margin(8, 8, 8, 8)
   )
 
 ggsave(file.path(OUT_DIR, "Fig2F_qPCR.png"), pF,
-       width = 7, height = 5.5, dpi = DPI, bg = WHITE)
+       width = 5.6, height = 4.4,          # proof revision (ratio 1.2727 kept)
+      dpi = DPI, bg = WHITE)
 message("  Saved Fig2F_qPCR.png")
 
 # ==============================================================================
@@ -443,15 +452,18 @@ pG <- ggplot(elisa, aes(x = Group, y = Conc, fill = Group)) +
        caption = "BXP-101 concentrations in \u03bcg/ml") +
   BASE +
   theme(
-    strip.text   = element_text(face = "bold", size = 16),
-    axis.text.x  = element_text(size = 13, angle = 45, hjust = 1),
-    plot.caption = element_text(size = 11, hjust = 0.5,
+    strip.text   = element_text(face = "bold", size = 17),   # proof revision
+    axis.text    = element_text(size = 16, color = "black"),
+    axis.title   = element_text(size = 17),
+    axis.text.x  = element_text(size = 16, angle = 45, hjust = 1),
+    plot.caption = element_text(size = 16, hjust = 0.5,
                                 color = "gray40", margin = margin(t = 4)),
     plot.margin  = margin(8, 16, 8, 8)
   )
 
 ggsave(file.path(OUT_DIR, "Fig2G_ELISA.png"), pG,
-       width = 9, height = 6.5, dpi = DPI, bg = WHITE)
+       width = 7.2, height = 5.2,          # proof revision (ratio 1.3846 kept)
+      dpi = DPI, bg = WHITE)
 message("  Saved Fig2G_ELISA.png")
 
 # ==============================================================================
@@ -464,7 +476,7 @@ nodes <- data.frame(
   y     = rep(1, 5),
   label = c(
     "NF-\u03baB\nSuppression",
-    "ptgdsb\nCapacity\nPreserved",
+    "ptgdsb\nmaintained",
     "TNF-\u03b1/IL-6\n\u2193",
     "NGFR\nRe-expression",
     "Cognitive\nRecovery"

@@ -46,3 +46,30 @@ source("analysis/Fig4_network_pharmacology/Fig4_network_pharmacology.R")
 install.packages(c("ggplot2","dplyr","readr","tidyr",
                    "ggVennDiagram","igraph","ggraph"))
 ```
+
+---
+
+## Two scripts, two purposes
+
+| Script | What it does |
+|--------|--------------|
+| `Fig4_network_pharmacology.R` | Builds panels A-D from the target, PPI, enrichment and docking tables listed above. Requires the CSV/TSV files under `data/network_pharmacology/`. |
+| `Fig4_assemble.R` | Assembles the **published** Figure 4 from the five rendered panel images in `data/network_pharmacology/panels/`. |
+
+Panels B (Cytoscape), C (Metascape) and D (PyMOL / Discovery Studio) are
+exported from those external tools, so the published figure is assembled from
+image files rather than redrawn in R.
+
+```r
+# reproduce the published Figure 4
+Rscript analysis/Fig4_network_pharmacology/Fig4_assemble.R \
+        data/network_pharmacology/panels output/Fig4 400
+```
+
+### Proof-stage revision (December 2026)
+
+Output resolution was raised to 4800 x 7789 px (677 dpi at 180 mm). Text that
+had been set too small in the source panels was re-set larger: the three
+compound names around the Venn diagram and the "i. 3D Binding Pose" /
+"ii. 2D Interaction Diagram" column heads. Only those text labels were
+redrawn; no plotted element, number, colour or coordinate was altered.
