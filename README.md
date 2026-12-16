@@ -24,7 +24,9 @@ Analysis code and openly shareable data for the study of a reproducible **astroc
 
 Alzheimer's disease shows prolonged prodromal stability before accelerating decline, yet molecular markers resolving this heterogeneity are limited. Using pseudo-progression analysis of 1.24 million SEA-AD single nuclei retained after quality control (84 donors), we identify a reproducible biphasic astrocytic trajectory anchored to prostaglandin D2 synthase (PTGDS), with a statistically resolved donor-level inflection (quadratic beta2 = -2.27, p = 0.006; vertex CPS 0.47, bootstrap 95% CI 0.32-0.53). The same directional change is independently reproduced in external brain proteomics (ROSMAP and Banner; AD versus control p = 3.4 x 10^-3), and the biphasic pattern reconciles previously conflicting CSF reports as stage-dependent. In ADNI CSF, downstream NEFL tracks cognitive decline strongly and LCN2 weakly, whereas PTGDS itself is tissue-restricted and not a stand-alone predictor. We propose, but do not establish, that post-inflection PTGDS attenuation accompanies LCN2-linked inflammation and NGFR suppression. These data position astrocytic PTGDS as a candidate stage marker, not a causal driver, of the compensatory-to-vulnerable shift in prodromal Alzheimer's disease — the astrocytic PTGDS inflection (CPS 0.47).
 
-> **Accepted for publication** in *Alzheimer's Research & Therapy* (13 December 2026) — https://doi.org/10.1186/s13195-026-02290-3
+> **Published** in *Alzheimer's Research & Therapy* — https://link.springer.com/article/10.1186/s13195-026-02290-3
+>
+> DOI: [10.1186/s13195-026-02290-3](https://doi.org/10.1186/s13195-026-02290-3). Accepted 13 December 2026.
 >
 > An earlier version remains on Research Square as a preprint — https://doi.org/10.21203/rs.3.rs-9499795 (not peer reviewed).
 
