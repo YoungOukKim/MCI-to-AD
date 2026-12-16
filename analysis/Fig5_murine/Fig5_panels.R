@@ -108,20 +108,20 @@ pA <- ggplot(ym, aes(x = Group, y = Mean, fill = Group)) +
            color = "gray30", linewidth = 0.4) +
   geom_errorbar(aes(ymin = Mean - SEM, ymax = Mean + SEM),
                 width = 0.25, linewidth = 0.7) +
-  # significance: * Sham vs Ab
-  annotate("segment", x=1, xend=2, y=42, yend=42,
+  # significance as published in Fig. 5A: * vs Sham, # vs Ab
+  annotate("segment", x=1, xend=2, y=74, yend=74,
            color="black", linewidth=0.6) +
-  annotate("text", x=1.5, y=43.2, label="*", size=7, color="red") +
-  # ** Ab vs BXP-101 100
-  annotate("segment", x=2, xend=4, y=45, yend=45,
+  annotate("text", x=1.5, y=75.4, label="*", size=7, color="red") +
+  # # Ab vs BXP-101 400
+  annotate("segment", x=2, xend=6, y=79, yend=79,
            color="black", linewidth=0.6) +
-  annotate("text", x=3, y=46.2, label="**", size=6, color="blue") +
-  # ** Ab vs DNZ
-  annotate("segment", x=2, xend=7, y=49, yend=49,
+  annotate("text", x=4, y=80.4, label="#", size=6, color="blue") +
+  # # Ab vs Donepezil
+  annotate("segment", x=2, xend=7, y=84, yend=84,
            color="black", linewidth=0.6) +
-  annotate("text", x=4.5, y=50.2, label="**", size=6, color="blue") +
+  annotate("text", x=4.5, y=85.4, label="#", size=6, color="blue") +
   scale_fill_manual(values = COL7) +
-  coord_cartesian(ylim = c(0, 55)) +
+  coord_cartesian(ylim = c(0, 92)) +
   labs(x = NULL, y = "Spontaneous Alternation (%)") +
   BASE
 
@@ -134,7 +134,7 @@ message("  Saved Fig5A_ymaze.png")
 # ==============================================================================
 message(">>> Panel B ...")
 
-pat <- read_excel(DATA_FILE, sheet = "Ab_PAT_summary", skip = 1) %>%
+pat <- read_excel(DATA_FILE, sheet = "Ab_PAT_summary") %>%
   select(Group = 1, n = 2,
          Acq_mean = 3, Acq_SEM = 4,
          Ret_mean = 5, Ret_SEM = 6) %>%
