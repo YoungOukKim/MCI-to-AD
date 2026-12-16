@@ -1,7 +1,8 @@
 # A biphasic astrocytic PTGDS trajectory marks a metabolic vulnerability stage in prodromal Alzheimer's disease
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Preprint: Research Square](https://img.shields.io/badge/Preprint-Research%20Square-blue)](https://doi.org/10.21203/rs.3.rs-9499795)
+[![DOI](https://img.shields.io/badge/DOI-10.1186%2Fs13195--026--02290--3-brightgreen)](https://doi.org/10.1186/s13195-026-02290-3)
+[![Preprint: Research Square](https://img.shields.io/badge/Preprint-Research%20Square-lightgrey)](https://doi.org/10.21203/rs.3.rs-9499795)
 [![R version](https://img.shields.io/badge/R-4.3.2-276DC3)](https://www.r-project.org/)
 
 Analysis code and openly shareable data for the study of a reproducible **astrocytic PTGDS inflection (CPS 0.47)** that marks a metabolic vulnerability stage during the MCI-to-AD continuum.
@@ -23,7 +24,9 @@ Analysis code and openly shareable data for the study of a reproducible **astroc
 
 Alzheimer's disease shows prolonged prodromal stability before accelerating decline, yet molecular markers resolving this heterogeneity are limited. Using pseudo-progression analysis of 1.24 million SEA-AD single nuclei retained after quality control (84 donors), we identify a reproducible biphasic astrocytic trajectory anchored to prostaglandin D2 synthase (PTGDS), with a statistically resolved donor-level inflection (quadratic beta2 = -2.27, p = 0.006; vertex CPS 0.47, bootstrap 95% CI 0.32-0.53). The same directional change is independently reproduced in external brain proteomics (ROSMAP and Banner; AD versus control p = 3.4 x 10^-3), and the biphasic pattern reconciles previously conflicting CSF reports as stage-dependent. In ADNI CSF, downstream NEFL tracks cognitive decline strongly and LCN2 weakly, whereas PTGDS itself is tissue-restricted and not a stand-alone predictor. We propose, but do not establish, that post-inflection PTGDS attenuation accompanies LCN2-linked inflammation and NGFR suppression. These data position astrocytic PTGDS as a candidate stage marker, not a causal driver, of the compensatory-to-vulnerable shift in prodromal Alzheimer's disease — the astrocytic PTGDS inflection (CPS 0.47).
 
-> **Preprint:** Research Square — https://doi.org/10.21203/rs.3.rs-9499795 (not peer reviewed). The manuscript is currently under review at *Alzheimer's Research & Therapy*.
+> **Accepted for publication** in *Alzheimer's Research & Therapy* (13 December 2026) — https://doi.org/10.1186/s13195-026-02290-3
+>
+> An earlier version remains on Research Square as a preprint — https://doi.org/10.21203/rs.3.rs-9499795 (not peer reviewed).
 
 ---
 
@@ -80,7 +83,6 @@ MCI-to-AD/
 │   ├── FigS3/  FigS4/  FigS5/           # panel images (FigS3=Supp S3 HPLC, FigS4=Supp S4 BV-2, FigS5=Supp S6 conservation)
 │   └── NOTE_restricted_data.md          # SEA-AD / ADNI access terms (not redistributable)
 │
-├── assets/                              # repository cover images
 ├── environment/
 │   └── packages.R                       # R package manifest
 ├── figures/                             # published main figures (Fig. 1-5), as they appear in the paper
@@ -178,7 +180,7 @@ If you use this code or data, please cite:
 ```
 Kim Y, Heo W, Park SJ, et al. (2026).
 A biphasic astrocytic PTGDS trajectory marks a metabolic vulnerability stage in prodromal Alzheimer's disease.
-Research Square. https://doi.org/10.21203/rs.3.rs-9499795
+Alzheimers Res Ther. https://doi.org/10.1186/s13195-026-02290-3
 ```
 
 ---
