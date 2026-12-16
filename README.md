@@ -59,11 +59,11 @@ MCI-to-AD/
 │   ├── FigS/                            # supplementary figures S1–S8
 │   │   ├── FigS1_PTGDS_inflection_validation.R    # Supp. Fig. S1
 │   │   ├── FigS2_module_trajectories.R            # Supp. Fig. S2
-│   │   ├── FigS3_compound_characterization.R      # Supp. Fig. S8 (BXP-101 HPLC)
-│   │   ├── FigS4_BV2_microglial_assay.R           # Supp. Fig. S5 (BV-2 in vitro)
-│   │   ├── FigS5_PTGDS_conservation.R             # Supp. Fig. S4 (conservation)
-│   │   ├── FigS6_neuronal_subtypes.R              # Supp. Fig. S3 (neuronal subtypes)
-│   │   ├── FigS7_ADNI_CSF_crossplatform.R         # Supp. Fig. S6 (CSF cross-platform)
+│   │   ├── FigS3_compound_characterization.R      # Supp. Fig. S3 (BXP-101 HPLC)
+│   │   ├── FigS4_BV2_microglial_assay.R           # Supp. Fig. S4 (BV-2 in vitro)
+│   │   ├── FigS5_PTGDS_conservation.R             # Supp. Fig. S6 (conservation)
+│   │   ├── FigS6_neuronal_subtypes.R              # Supp. Fig. S5 (neuronal subtypes)
+│   │   ├── FigS7_ADNI_CSF_crossplatform.R         # Supp. Fig. S7 (CSF cross-platform)
 │   │   ├── P1_age_cps.R                           # Add. file 1, Fig. S8 (age vs CPS)
 │   │   ├── P1_vertex_CI_and_sensitivity.R         # Add. file 1, Table S5 (vertex CI, LODO, donor counts)
 │   │   └── README.md
@@ -74,15 +74,16 @@ MCI-to-AD/
 ├── data/
 │   ├── SEA-AD/                          # derived donor-level CSVs (see mapping tables below)
 │   ├── ADNI/                            # de-identified group-level summary CSVs (cross-platform)
-│   ├── murine/                          # murine_behavioral_molecular_data.xlsx
+│   ├── murine/                          # murine_behavioral_molecular_data.xlsx + Fig. 5 panel images
+│   ├── network_pharmacology/            # Fig. 4 panel images (Venn, PPI, enrichment, docking)
 │   ├── zebrafish/                       # raw 14/21 dpf behavior, qPCR, ELISA, WIF (+ README)
-│   ├── FigS3/  FigS4/  FigS5/           # panel images (repo FigS3=Supp S8 HPLC, FigS4=Supp S5 BV-2, FigS5=Supp S4 conservation)
+│   ├── FigS3/  FigS4/  FigS5/           # panel images (FigS3=Supp S3 HPLC, FigS4=Supp S4 BV-2, FigS5=Supp S6 conservation)
 │   └── NOTE_restricted_data.md          # SEA-AD / ADNI access terms (not redistributable)
 │
 ├── assets/                              # repository cover images
 ├── environment/
 │   └── packages.R                       # R package manifest
-├── figures/                             # published figures (Fig1-Fig5, FigS7)
+├── figures/                             # published main figures (Fig. 1-5), as they appear in the paper
 └── output/                              # script-generated tables/figures (created on run)
 ```
 
