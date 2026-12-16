@@ -28,7 +28,7 @@ Rscript analysis/Fig1_SEA-AD/Figure1_panels.R
 > bin-level summary is provided in `data/SEA-AD/FigS1_bin_means.csv`.
 
 ## Output
-- `figures/Figure1_ABCD.png` — Figure 1, panels A–D
+- `figures/Fig1.png` — Figure 1, panels A–D
 - `output/Fig1/` — intermediate files
 
 ## Key statistics (donor-level, n = 84)
