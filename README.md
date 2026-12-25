@@ -79,7 +79,7 @@ MCI-to-AD/
 │
 ├── data/
 │   ├── SEA-AD/                          # derived donor-level CSVs (see mapping tables below)
-│   ├── ADNI/                            # de-identified group-level summary CSVs (cross-platform)
+│   ├── ADNI/                            # aggregate trend CSV + README (participant-level files not redistributed)
 │   ├── murine/                          # murine_behavioral_molecular_data.xlsx + Fig. 5 panel images
 │   ├── network_pharmacology/            # Fig. 4 panel images (Venn, PPI, enrichment, docking)
 │   ├── zebrafish/                       # raw 14/21 dpf behavior, qPCR, ELISA, WIF (+ README)

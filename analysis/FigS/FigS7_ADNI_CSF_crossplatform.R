@@ -20,10 +20,14 @@
 # Data note:
 #   Raw ADNI data (TMT-MS, SomaScan, ADNIMERGE) cannot be redistributed
 #   under the ADNI data use agreement (https://adni.loni.usc.edu).
-#   Pre-computed summary CSVs are provided in data/ADNI/:
-#     FigS6_platform_cor.csv  - Panel A: RID, TMT_log2, Soma_log2, Group
+#   Panel B runs from an aggregate file held here:
 #     FigS6_trend.csv         - Panel B: MMSE, LCN2_smooth, NEFL_smooth, platform
+#   Panels A and C need two participant-level files that are NOT in this
+#   repository, because depositing them would redistribute ADNI data:
+#     FigS6_platform_cor.csv  - Panel A: RID, TMT_log2, Soma_log2, Group
 #     FigS6_tmt_ptgds.csv     - Panel C: MMSE, PTGDS_final (per-batch z)
+#   Rebuild them from the ADNI download and place them in data/ADNI/.
+#   See data/ADNI/README.md for the column definitions and source tables.
 #
 # Paper : Kim Y et al. (2026). https://github.com/YoungOukKim/MCI-to-AD
 # Usage : Rscript analysis/FigS/FigS7_ADNI_CSF_crossplatform.R
@@ -47,6 +51,17 @@ dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 # 1. Load pre-computed summary CSVs
 # ------------------------------------------------------------------------------
 message(">>> [1/3] Loading summary data...")
+
+restricted <- c("FigS6_platform_cor.csv", "FigS6_tmt_ptgds.csv")
+absent     <- restricted[!file.exists(file.path(DATA_DIR, restricted))]
+if (length(absent)) {
+  stop("Panels A and C need participant-level ADNI files that are not ",
+       "redistributed in this repository:\n  ",
+       paste(absent, collapse = "\n  "),
+       "\nRebuild them from the ADNI download (https://adni.loni.usc.edu) and ",
+       "place them in ", DATA_DIR, ".\nColumn definitions and source tables: ",
+       "data/ADNI/README.md", call. = FALSE)
+}
 
 cor_data   <- read.csv(file.path(DATA_DIR, "FigS6_platform_cor.csv"))
 trend_data <- read.csv(file.path(DATA_DIR, "FigS6_trend.csv"))
